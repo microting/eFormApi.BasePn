@@ -17,4 +17,13 @@ public class PluginMenuItemModel
         = new List<PluginMenuTranslationModel>();
 
     public bool IsInternalLink { get; set; }
+
+    /// <summary>
+    /// Relative API path (e.g. <c>api/my-plugin/leads/new-count</c>) the host calls with GET
+    /// to show a count badge on this menu entry. The endpoint returns the usual
+    /// <c>OperationDataResult</c> envelope whose <c>model</c> has a numeric <c>count</c>:
+    /// <c>{ "success": true, "model": { "count": 3 } }</c>. The badge shows only when count &gt; 0;
+    /// failed calls show no badge. A leading slash is optional. Null or empty (the default) means no badge and no request.
+    /// </summary>
+    public string BadgeUrl { get; set; }
 }
