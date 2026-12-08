@@ -10,7 +10,9 @@ namespace Microting.eFormApi.BasePn.Infrastructure.Helpers;
 /// </summary>
 public static class PhoneOnlyLogin
 {
-    public const string Domain = "phone.invalid";
+    private const string DomainName = "phone.invalid";
+
+    public static string Domain => DomainName;
 
     /// <summary>
     /// E.164 as my.microting.com stores it; 8 digits alone, not starting with 0, are a Danish number (+45). Spaces and dashes
@@ -40,8 +42,8 @@ public static class PhoneOnlyLogin
     }
 
     /// <summary>"+4520000001" becomes "4520000001@phone.invalid".</summary>
-    public static string SyntheticEmail(string e164) => $"{e164.TrimStart('+')}@{Domain}";
+    public static string SyntheticEmail(string e164) => $"{e164.TrimStart('+')}@{DomainName}";
 
     public static bool IsSynthetic(string? email)
-        => email != null && email.EndsWith("@" + Domain, StringComparison.OrdinalIgnoreCase);
+        => email != null && email.EndsWith("@" + DomainName, StringComparison.OrdinalIgnoreCase);
 }
