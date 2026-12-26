@@ -12,6 +12,11 @@ on:
     - '**.md'
     - '.github/**'
 
+concurrency:
+  # Cancel superseded runs of the same PR; any other event gets its own run_id group and is never cancelled.
+  group: dotnet-core-master.yml-${{ github.event.pull_request.number || github.run_id }}  # file name, not github.workflow: another workflow has the same name
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
 
@@ -19,6 +24,7 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      timeout-minutes: 5
     - name: Setup .NET Core
       uses: actions/setup-dotnet@v4
       with:
